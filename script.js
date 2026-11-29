@@ -81,6 +81,26 @@
     });
   }
 
+  // Email button: desktop opens Gmail compose with the recipient filled in;
+  // phones/tablets attempt to open the Gmail app, with a web fallback.
+  const emailBtn = $('#emailBtn');
+  if (emailBtn) emailBtn.addEventListener('click', e => {
+    const to = emailBtn.dataset.email, web = emailBtn.href;
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isAndroid) {
+      e.preventDefault();
+      location.href = 'intent://co?to=' + encodeURIComponent(to) +
+        '#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    } else if (isIOS) {
+      e.preventDefault();
+      location.href = 'googlegmail:///co?to=' + encodeURIComponent(to);
+      setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    }
+    // Desktop: normal link navigation (new tab) to Gmail's compose URL with the recipient filled in.
+  });
+
   // Copy email
   const copyBtn = $('#copyEmail'), status = $('#copyStatus');
   if (copyBtn) copyBtn.addEventListener('click', async () => {
