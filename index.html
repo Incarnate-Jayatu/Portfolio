@@ -230,13 +230,19 @@
               <a href="https://linkedin.com/in/jayatu-bhattad" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://github.com/Incarnate-Jayatu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a>
+              <button class="link-btn" id="copyEmail" type="button" data-email="jayatu29@gmail.com">Copy email</button>
             </div>
-          </div>
-          <div class="contact-cta">
-            <a class="btn btn-primary" id="emailBtn" href="https://mail.google.com/mail/u/0/#inbox?compose=new&to=jayatu29%40gmail.com" data-email="jayatu29@gmail.com" target="_self">Email me ↗</a>
-            <button class="btn btn-secondary" id="copyEmail" type="button" data-email="jayatu29@gmail.com">Copy email</button>
             <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
           </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Send me a message</h3>
+            <label>Name<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+            <label>Message<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary" id="sendBtn" type="submit">Send message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
