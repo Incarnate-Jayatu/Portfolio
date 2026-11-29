@@ -53,7 +53,7 @@
   }
 
 
-  // Email button: desktop opens Gmail web compose in the same tab;
+  // Email button: opens Gmail inbox with its standard docked compose UI;
   // phones/tablets attempt to open the Gmail app, with a web fallback.
   const emailBtn = $('#emailBtn');
   if (emailBtn) emailBtn.addEventListener('click', e => {
@@ -70,7 +70,7 @@
       location.href = 'googlegmail:///co?to=' + encodeURIComponent(to);
       setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
     }
-    // Desktop: leave the normal anchor navigation intact (same-tab Gmail web).
+    // Desktop: leave normal same-tab navigation to Gmail inbox + docked compose.
   });
 
   // Copy email
