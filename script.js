@@ -52,6 +52,26 @@
     $$('main section[id]').forEach(s => no.observe(s));
   }
 
+
+  // Email button: desktop -> regular Gmail compose popup (the href);
+  // phones/tablets -> Gmail app, falling back to Gmail on the web.
+  const emailBtn = $('#emailBtn');
+  if (emailBtn) emailBtn.addEventListener('click', e => {
+    const to = emailBtn.dataset.email, web = emailBtn.href;
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isAndroid) {
+      e.preventDefault();
+      location.href = 'intent://co?to=' + encodeURIComponent(to) +
+        '#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    } else if (isIOS) {
+      e.preventDefault();
+      location.href = 'googlegmail:///co?to=' + encodeURIComponent(to);
+      setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    }
+  });
+
   // Copy email
   const copyBtn = $('#copyEmail'), status = $('#copyStatus');
   if (copyBtn) copyBtn.addEventListener('click', async () => {
