@@ -69,6 +69,13 @@
       e.preventDefault();
       location.href = 'googlegmail:///co?to=' + encodeURIComponent(to);
       setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    } else {
+      // Desktop: open a normal-sized Gmail compose window instead of a full-screen tab.
+      const w = 640, h = 720;
+      const left = Math.max(0, Math.round(screenX + (outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(screenY + (outerHeight - h) / 2));
+      const win = window.open(web, 'gmailCompose', `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+      if (win) e.preventDefault();   // if blocked, the link opens normally in a new tab
     }
   });
 
