@@ -102,7 +102,7 @@ section{padding:100px 0}section.alt{background:var(--alt)}
 .education-note{color:var(--muted);font-size:.92rem;line-height:1.8}
 
 /* contact */
-.contact-panel{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:36px;padding:40px;border:1px solid #344760;border-radius:10px;background:radial-gradient(ellipse at 90% 10%,#75b9ff13,transparent 42%),var(--panel)}
+.contact-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:36px;padding:40px;border:1px solid #344760;border-radius:10px;background:radial-gradient(ellipse at 90% 10%,#75b9ff13,transparent 42%),var(--panel)}
 .contact-panel h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.055em;line-height:1.15}
 .contact-panel p{color:var(--muted);max-width:600px;margin-top:12px}
 .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -136,14 +136,3 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:#8f9db2;font:.7rem 
   .contact-panel{padding:26px}.footer-inner{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#typedRole:after{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
-
-/* contact form */
-.link-btn{font:.76rem var(--mono);color:#e2eaf5;background:none;border:1px solid #34445d;padding:10px 13px;border-radius:5px;cursor:pointer;transition:.2s}.link-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.contact-form{display:grid;gap:14px;background:#0e1728;border:1px solid var(--line);border-radius:9px;padding:26px}
-.contact-form h3{font-size:1.1rem;letter-spacing:-.02em}
-.contact-form label{display:grid;gap:6px;font:.7rem var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
-.contact-form input,.contact-form textarea{font:1rem var(--sans);color:var(--text);background:#0b1020;border:1px solid #34445d;border-radius:6px;padding:11px 12px;text-transform:none;letter-spacing:0;resize:vertical;width:100%}
-.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
-.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.contact-form .btn{justify-self:start}.contact-form .btn:disabled{opacity:.6;cursor:wait;transform:none}
-.form-status{min-height:1.4em;font-size:.9rem}.form-status[data-kind=ok]{color:var(--green)}.form-status[data-kind=error]{color:#ff9b9b}
