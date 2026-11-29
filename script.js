@@ -53,7 +53,7 @@
   }
 
 
-  // Email button: opens Gmail inbox with its standard docked compose UI;
+  // Email button: desktop opens a compact Gmail compose window with the recipient filled in;
   // phones/tablets attempt to open the Gmail app, with a web fallback.
   const emailBtn = $('#emailBtn');
   if (emailBtn) emailBtn.addEventListener('click', e => {
@@ -69,8 +69,15 @@
       e.preventDefault();
       location.href = 'googlegmail:///co?to=' + encodeURIComponent(to);
       setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+    } else {
+      // Desktop: Gmail only fills the recipient on its standalone compose page, so open that
+      // as a compact window (falls back to a normal new tab if the browser blocks the popup).
+      const w = 640, h = 720;
+      const left = Math.max(0, Math.round(screenX + (outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(screenY + (outerHeight - h) / 2));
+      const win = window.open(web, 'gmailCompose', `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+      if (win) e.preventDefault();
     }
-    // Desktop: leave normal same-tab navigation to Gmail inbox + docked compose.
   });
 
   // Copy email
