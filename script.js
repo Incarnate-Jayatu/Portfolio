@@ -17,7 +17,7 @@
 
   // Typed role line
   const el = $('#typedRole');
-  const phrases = ['Bhattad.', 'DSA & C++ problem solver.', 'Java developer.', 'AWS Cloud Club member.', 'open-source contributor.'];
+  const phrases = ['Bhattad.', 'DSA & C++ problem solver.', 'Software developer.', 'AWS Cloud Club Member.', 'Open-Source Contributor.'];
   if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let p = 0, i = el.textContent.length, erasing = false;
     const tick = () => {
