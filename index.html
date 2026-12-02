@@ -230,66 +230,10 @@
               <a href="https://linkedin.com/in/jayatu-bhattad" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://github.com/Incarnate-Jayatu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a>
-
-              <!-- Your updated button -->
-              <a class="btn btn-primary" id="email-me-btn" href="mailto:jayatu29@gmail.com?subject=Internship%20opportunity">
-                Email me ↗
-              </a>
-
-              <script>
-                document.getElementById('email-me-btn').addEventListener('click', function (e) {
-                const email = 'jayatu29@gmail.com';
-                const subject = encodeURIComponent('Internship opportunity');
-                const ua = navigator.userAgent;
-
-                const isAndroid = /Android/i.test(ua);
-                const isIOS = /iPhone|iPad|iPod/i.test(ua);
-
-                // 1. Smartphones: Open Gmail app directly (with fallback to default mail app)
-                if (isAndroid || isIOS) {
-                  e.preventDefault();
-    
-                  if (isIOS) {
-                  // Try Gmail app deep link on iOS, fallback to standard mailto if not installed
-                    window.location.href = `googlegmail://co?to=${email}&subject=${subject}`;
-                    setTimeout(() => {
-                      window.location.href = this.href;
-                    }, 600);
-                  } else {
-                  // Android opens the Gmail app natively via mailto:
-                    window.location.href = this.href;
-                  }
-                  return;
-                }
-
-                // 2. Desktop: Open a small centered Gmail web compose window
-                e.preventDefault();
-                const gmailWebUrl = `https://google.com{email}&su=${subject}`;
-
-                const width = 560;
-                const height = 600;
-                const left = Math.round((window.screen.width - width) / 2);
-                const top = Math.round((window.screen.height - height) / 2);
-
-                const popup = window.open(
-                  gmailWebUrl,
-                  'gmailCompose',
-                  `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
-                );
-
-                // Fallback to default mail client if a popup blocker blocks window.open
-                if (!popup || popup.closed || typeof popup.closed === 'undefined') {
-                  window.location.href = this.href;
-                }
-            });
-            </script>
-
-              
-              <button class="btn btn-secondary" id="copyEmail" type="button" data-email="jayatu29@gmail.com">Copy email</button>
             </div>
           </div>
           <div class="contact-cta">
-            <a class="btn btn-primary" href="mailto:jayatu29@gmail.com?subject=Internship%20opportunity">Email me ↗</a>
+            <!-- <a class="btn btn-primary" href="mailto:jayatu29@gmail.com?subject=Internship%20opportunity">Email me ↗</a> -->
             <button class="btn btn-secondary" id="copyEmail" type="button" data-email="jayatu29@gmail.com">Copy email</button>
             <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
           </div>
