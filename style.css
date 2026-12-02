@@ -94,12 +94,64 @@ section{padding:100px 0}section.alt{background:var(--alt)}
 .chip{font-size:.8rem;background:#19263b;border:1px solid #2b3b54;color:#d0dbea;padding:7px 11px;border-radius:5px}
 
 /* education */
-.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
-.edu-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:28px}
-.education-meta{display:flex;justify-content:space-between;gap:10px;font:.7rem var(--mono);color:#9eacc0;margin-bottom:12px}
-.edu-card h3{font-size:1.22rem;line-height:1.45;letter-spacing:-.015em}
-.institution{color:var(--cyan);font-size:.96rem;margin:4px 0 10px}
-.education-note{color:var(--muted);font-size:.92rem;line-height:1.8}
+.edu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.edu-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:28px;
+}
+
+.education-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font:.7rem var(--mono);
+  color:#9eacc0;
+  margin-bottom:12px;
+}
+
+.edu-card h3{
+  font-size:1.22rem;
+  line-height:1.45;
+  letter-spacing:-.015em;
+}
+
+.institution{
+  color:var(--cyan);
+  font-size:.96rem;
+  margin:4px 0 10px;
+}
+
+.education-note{
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.8;
+}
+
+/* certifications */
+.cert-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin-top:32px;
+}
+
+.cert-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+
+.cert-card .project-links{
+  margin-top:auto;
+  padding-top:20px;
+}
 
 /* contact */
 .contact-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:36px;padding:40px;border:1px solid #344760;border-radius:10px;background:radial-gradient(ellipse at 90% 10%,#75b9ff13,transparent 42%),var(--panel)}
@@ -131,7 +183,7 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:#8f9db2;font:.7rem 
   section{padding:74px 0}.hero{min-height:auto;padding:115px 0 65px;gap:34px}
   h1{font-size:clamp(2.9rem,13vw,4.4rem)}#typedRole{white-space:normal}
   .hero-copy{font-size:1rem}.hero-sub{font-size:.68rem;line-height:1.9}
-  .project-grid,.skill-grid,.edu-grid{grid-template-columns:1fr}.project{min-height:unset}
+  .project-grid,.skill-grid,.edu-grid,.cert-grid{grid-template-columns:1fr}.project{min-height:unset}
   .timeline{padding-left:26px}.t-item{padding:22px 20px}.t-item:before{left:-26px}
   .contact-panel{padding:26px}.footer-inner{flex-direction:column}
 }
