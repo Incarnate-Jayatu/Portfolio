@@ -34,14 +34,69 @@
     setTimeout(tick, 2200);
   }
 
-  // Reveal on scroll
+  // Staggered reveal transitions as content enters the viewport.
   const reveals = $$('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    }), { threshold: .12 });
-    reveals.forEach(r => io.observe(r));
-  } else reveals.forEach(r => r.classList.add('visible'));
+  const staggerGroups = [
+    '.project-grid',
+    '.skill-grid',
+    '.edu-grid',
+    '.cert-grid',
+    '.timeline'
+  ];
+
+  staggerGroups.forEach(selector => {
+    $$(selector).forEach(group => {
+      $$('.reveal', group).forEach((item, index) => {
+        item.style.setProperty('--reveal-delay', `${Math.min(index * 110, 440)}ms`);
+      });
+    });
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach(item => revealObserver.observe(item));
+  } else {
+    reveals.forEach(item => item.classList.add('visible'));
+  }
+
+  // Update the slim page-scroll progress indicator.
+  const progressBar = $('#scrollProgress');
+  if (progressBar && !reduceMotion) {
+    let progressTicking = false;
+
+    const updateScrollProgress = () => {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0
+        ? window.scrollY / scrollableHeight
+        : 0;
+
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+      progressTicking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!progressTicking) {
+        window.requestAnimationFrame(updateScrollProgress);
+        progressTicking = true;
+      }
+    }, { passive: true });
+
+    updateScrollProgress();
+  }
 
   // Active nav link
   if ('IntersectionObserver' in window) {
